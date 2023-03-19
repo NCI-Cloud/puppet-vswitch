@@ -43,17 +43,16 @@
 #   defaults to undef.
 #
 class vswitch::ovs(
-  $package_ensure    = 'present',
-  $enable_hw_offload = false,
-  $disable_emc       = false,
-  $vlan_limit        = undef,
-  $vs_config         = {},
+  String $package_ensure           = 'present',
+  Boolean $enable_hw_offload       = false,
+  Boolean $disable_emc             = false,
+  Optional[Integer[0]] $vlan_limit = undef,
+  Hash $vs_config                  = {},
   $dkms_ensure       = undef,
 ) {
 
   include vswitch::params
-  validate_legacy(Hash, 'validate_hash', $vs_config)
-
+  
   if $dkms_ensure {
     warning('The dkms_ensure parameter is deprecated and has no effect')
   }
